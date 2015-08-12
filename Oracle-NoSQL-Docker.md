@@ -13,7 +13,7 @@ To spawn a 3 node 1 shard nosql cluster execute the docker-nosql.sh script
 #docker-nosql.sh
 The script first creates a data-only container to help persist data. More on data only containers in docker [here](http://docs.docker.com/userguide/dockervolumes/):
 
-# run a data only container
+>run a data only container
 docker create   -v /data --name data-container busybox /bin/sh
 
 The script runs a dns server and attaches the ip address of the dns server to the nodes when bringing them up. I am using phensley's dns server, any other should work just fine (as long as --dns attribute is updated)
