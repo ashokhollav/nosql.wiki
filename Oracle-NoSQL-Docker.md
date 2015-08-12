@@ -7,9 +7,15 @@ Oracle NoSQL Driver links with the customer application, providing access to the
 This image is based on centos:latest and has nosql software installed. Each container of this image represents a node in the nosql cluster. I have attached scripts that will spawn a 3x1 nosql cluster. To add more nodes run the addnode.sh script. Point to be noted is that the scripts assume node names to be in "node"<number> format, ex: node1, node2, node3 etc.
 This assumption is made to make scripting simpler, however there is no such rule made by the product itself.
 
+Download the scripts from [here](https://github.com/ashokhollav/nosql) :
 
 To spawn a 3 node 1 shard nosql cluster execute the docker-nosql.sh script
 #docker-nosql.sh
+The script first creates a data-only container to help persist data. More on data only containers in docker [here](http://docs.docker.com/userguide/dockervolumes/):
+
+# run a data only container
+docker create   -v /data --name data-container busybox /bin/sh
+
 The script runs a dns server and attaches the ip address of the dns server to the nodes when bringing them up. I am using phensley's dns server, any other should work just fine (as long as --dns attribute is updated)
 
 >run phensley's dns server
