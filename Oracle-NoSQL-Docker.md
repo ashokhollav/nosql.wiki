@@ -145,11 +145,12 @@ Admin backup on one of the replica nodes
 Data backup on one of the replica nodes
 
     cd /data/node1/rg1-rn1/snapshots/151113-195528-backup11182015
+    ls -l
     drwxr-xr-x 2 root root 4096 xxx xxxx 151113-195528-backup11182015
 
 To use the failover script make sure you have a secondary zone created follow the steps outlined below
 
-## secondary zone
+## Secondary zone (HA)
 From your host (not the docker container, your Linux/Window/Mac host) add a new node using the following command
 
      addNode.sh 4
