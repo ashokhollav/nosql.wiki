@@ -143,8 +143,8 @@ From your host, stop the nodes belonging to "Houston" DC, i.e. node1, node2 and 
 
 Now on the client container do the following
 Connect to the secondary zone's admin node
-    ./admin.sh 4 
-     verify configuration
+     ./admin.sh 4 
+      verify configuration
 
 You will see zone1 down (UNREACHABLE)
 
@@ -163,7 +163,7 @@ In the client container
 "Houston" is now secondary !, lets make it primary again, 
 
 In the client container
-    ./admin.sh 4
-    load -file failover/changeBack.kvs
+     ./admin.sh 4
+     load -file failover/changeBack.kvs
 
 *For more examples checkout $KVHOME/examples*
