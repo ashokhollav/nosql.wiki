@@ -9,7 +9,7 @@ This assumption is made to make scripting simpler, however there is no such rule
 
 Download the scripts from [here](https://github.com/ashokhollav/nosql) :
 
-To spawn a 3 node 1 shard nosql cluster execute the docker-nosql.sh script (there's also a #secure-nosql.sh script that deploys a 3 node secured nosql cluster, use it and play around with the security exercises)
+To spawn a 3 node 1 shard nosql cluster execute the docker-nosql.sh script (there's also a **secure-nosql.sh ** script that deploys a 3 node secured nosql cluster, use it and play around with the security exercises)
 #docker-nosql.sh
 The script first creates a data-only container to help persist data. More on data only containers in docker [here](http://docs.docker.com/userguide/dockervolumes/):
 
