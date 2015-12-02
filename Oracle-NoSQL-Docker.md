@@ -9,7 +9,7 @@ This assumption is made to make scripting simpler, however there is no such rule
 
 Download the scripts from [here](https://github.com/ashokhollav/nosql) :
 
-To spawn a 3 node 1 shard nosql cluster execute the docker-nosql.sh script (there's also a **secure-nosql.sh ** script that deploys a 3 node secured nosql cluster, use it and play around with the security exercises)
+To spawn a 3 node 1 shard nosql cluster execute the docker-nosql.sh script (there's also a **secure-nosql.sh** script that deploys a 3 node secured nosql cluster, use it and play around with the security exercises)
 #docker-nosql.sh
 The script first creates a data-only container to help persist data. More on data only containers in docker [here](http://docs.docker.com/userguide/dockervolumes/):
 
@@ -97,7 +97,6 @@ Copy the below statements into 6x2.kvs
      plan deploy-topology -name 6x2 -wait
 
 
-
 This will add nodes to the cluster and expand it.
 
 # Exercises
@@ -120,5 +119,51 @@ Connect to existing docker container or spin up a new container (docker exec or 
      ./runScript.sh node1 addIndexAdress.kvs -- create an index on zip field
 
      ./getAddressDataByIndex.sh node1 95316 -- get all fields with zip = 95316
+
+#Backup and Failover
+The scripts/backup and scripts/failover directories have scripts for backing up data and performing a failover from primary to secondary zone. 
+To use the failover script make sure you have a secondary zone created follow the steps outlined below
+
+# secondary zone
+From your host (not the docker container, your Linux/Window/Mac host) add a new node using the following command
+     addNode.sh 4
+Once added go to the client node that you used earlier to create a secondary zone, the script if available within the exercises directory, called, secondary.kvs
+
+    ./runScript.sh node1 secondary
+    ./admin.sh 1
+     verify
+
+Now you would see in the verify output that "Chicago" datacenter has been added and its a secondary zone.
+Now lets have a hypothetical situation where "Houston" datacenter is down and you want to failover to "Chicago" datacenter. And since "Chicago" datacenter is a secondary zone its readonly so you will convert it for primary and ensure business continuity prevails.
+
+From your host, stop the nodes belonging to "Houston" DC, i.e. node1, node2 and node3
+    docker stop node1
+    docker stop node2
+    docker stop node3
+
+Now on the client container do the following
+Connect to the secondary zone's admin node
+    ./admin.sh 4 
+     verify configuration
+
+You will see zone1 down (UNREACHABLE)
+
+Now failover from Houston to Chicago DC's make Chicago primary, enter the following commands within the nosql admin CLI
+
+    load -file failover/failover.kvs
+    verify
+Notice "Chicago" is now primary and ready to receive read and write requests !
+We have fixed the Houston zone problem, Now start the nodes and notice that its now secondary
+From the host:
+    docker start node1 node2 node3
+
+In the client container
+    ./admin.sh 4
+     verify
+"Houston" is now secondary !, lets make it primary again, 
+
+In the client container
+    ./admin.sh 4
+    load -file failover/changeBack.kvs
 
 *For more examples checkout $KVHOME/examples*
