@@ -165,6 +165,7 @@ From the host:
     docker start node1 node2 node3
 
 In the client container
+
     ./admin.sh 4
      verify
 
