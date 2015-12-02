@@ -124,9 +124,11 @@ Connect to existing docker container or spin up a new container (docker exec or 
 The scripts/backup and scripts/failover directories have scripts for backing up data and performing a failover from primary to secondary zone. 
 To use the failover script make sure you have a secondary zone created follow the steps outlined below
 
-# secondary zone
+## secondary zone
 From your host (not the docker container, your Linux/Window/Mac host) add a new node using the following command
+
      addNode.sh 4
+
 Once added go to the client node that you used earlier to create a secondary zone, the script if available within the exercises directory, called, secondary.kvs
 
     ./runScript.sh node1 secondary
@@ -137,12 +139,14 @@ Now you would see in the verify output that "Chicago" datacenter has been added 
 Now lets have a hypothetical situation where "Houston" datacenter is down and you want to failover to "Chicago" datacenter. And since "Chicago" datacenter is a secondary zone its readonly so you will convert it for primary and ensure business continuity prevails.
 
 From your host, stop the nodes belonging to "Houston" DC, i.e. node1, node2 and node3
+
     docker stop node1
     docker stop node2
     docker stop node3
 
 Now on the client container do the following
 Connect to the secondary zone's admin node
+
      ./admin.sh 4 
       verify configuration
 
@@ -152,17 +156,22 @@ Now failover from Houston to Chicago DC's make Chicago primary, enter the follow
 
     load -file failover/failover.kvs
     verify
+
 Notice "Chicago" is now primary and ready to receive read and write requests !
 We have fixed the Houston zone problem, Now start the nodes and notice that its now secondary
+
 From the host:
+
     docker start node1 node2 node3
 
 In the client container
     ./admin.sh 4
      verify
+
 "Houston" is now secondary !, lets make it primary again, 
 
 In the client container
+
      ./admin.sh 4
      load -file failover/changeBack.kvs
 
