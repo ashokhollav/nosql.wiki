@@ -122,6 +122,31 @@ Connect to existing docker container or spin up a new container (docker exec or 
 
 #Backup and Failover
 The scripts/backup and scripts/failover directories have scripts for backing up data and performing a failover from primary to secondary zone. 
+
+## Backup
+In the client container
+
+    ./admin.sh 1
+    load -file backup/createSnapshot.kvs
+
+Created snapshot named 151113-195528-backup11182015 on all 6 nodes
+3 SN's and 3 Admin on Houston zone.
+
+Connect to node1
+    
+    docker exec -it node1 bash
+
+Admin backup on one of the replica nodes
+
+    cd /u01/kvroot/kvstore/sn1/admin1/snapshots
+    ls -l
+    drwxr-xr-x 2 root root 4096 xxx xxxx 151113-195528-backup11182015
+
+Data backup on one of the replica nodes
+
+    cd /data/node1/rg1-rn1/snapshots/151113-195528-backup11182015
+    drwxr-xr-x 2 root root 4096 xxx xxxx 151113-195528-backup11182015
+
 To use the failover script make sure you have a secondary zone created follow the steps outlined below
 
 ## secondary zone
